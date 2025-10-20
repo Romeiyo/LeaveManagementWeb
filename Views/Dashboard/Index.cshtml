@@ -1,0 +1,28 @@
+﻿@model IEnumerable<LeaveRequest>
+@{
+    ViewData["Title"] = "Dashboard - Pending Requests";
+}
+<h2>Pending Leave Requests</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Department</th>
+            <th>Leave Type</th>
+            <th>Date Applied</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td><a asp-action="Profile" asp-route-id="@r.Id">@r.Employee.FirstName @r.Employee.LastName</a></td>
+                <td>@r.Employee.Department</td>
+                <td>@r.LeaveType</td>
+                <td>@r.DateApplied.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                <td>@r.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

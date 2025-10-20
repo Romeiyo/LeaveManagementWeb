@@ -1,0 +1,24 @@
+﻿@model LeaveRequest
+@{
+ViewData["Title"] = "Employee Leave Profile";
+}
+<h2>Employee Leave Profile</h2>
+<div>
+<h4>@Model.Employee.FirstName @Model.Employee.LastName</h4>
+<p><strong>Department:</strong> @Model.Employee.Department</p>
+<p><strong>Leave Type:</strong> @Model.LeaveType</p>
+<p><strong>Date Applied:</strong> @Model.DateApplied.ToLocalTime().ToString("yyyy-MM-dd")</p>
+<p><strong>Status:</strong> @Model.Status</p>
+
+
+<form asp-action="Approve" method="post" style="display:inline">
+<input type="hidden" name="id" value="@Model.Id" />
+<button type="submit" class="btn btn-success">Accept Leave Request</button>
+</form>
+
+
+<form asp-action="Reject" method="post" style="display:inline; margin-left:10px;">
+<input type="hidden" name="id" value="@Model.Id" />
+<button type="submit" class="btn btn-danger">Reject Leave Request</button>
+</form>
+</div>
